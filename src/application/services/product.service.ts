@@ -6,6 +6,7 @@ import { DeleteProductUseCase } from "../use-cases/product/delete-product.usecas
 
 import type { ProductRepository } from "../../domain/repositories/product.repository";
 import type { Product } from "../../domain/entities/product.entity";
+import type {CreateProductDTO} from "../dto/CreateProductDTO.ts";
 
 export class ProductService {
     private createProduct: CreateProductUseCase;
@@ -22,7 +23,7 @@ export class ProductService {
         this.deleteProduct = new DeleteProductUseCase(repository);
     }
 
-    async create(data: Product) {
+    async create(data: CreateProductDTO) {
         if (!data.description) {
             throw new Error("Description is required");
         }

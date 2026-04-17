@@ -1,5 +1,6 @@
 import type {Elysia} from "elysia";
 import type {ProductController} from "../controllers/product.controller.ts";
+import { CreateProductSchema } from "../schemas/product.schema.ts";
 
 
 export const productRoutes = (
@@ -10,7 +11,13 @@ export const productRoutes = (
         app
             .get("/", () => controller.getAll())
             .get("/:code", ({ params }) => controller.getByCode(params.code))
-            .post("/", ({ body }) => controller.create(body))
+            .post(
+                "/",
+                ({ body }) => controller.create(body),
+                {
+                    body: CreateProductSchema
+                }
+            )
             .put("/:code", ({ params, body }) =>
                 controller.update(params.code, body)
             )

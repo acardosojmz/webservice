@@ -3,6 +3,7 @@ import { GetAllProductsUseCase } from "../../application/use-cases/product/get-a
 import { GetProductByCodeUseCase } from "../../application/use-cases/product/get-product-by-code.usecase";
 import { UpdateProductUseCase } from "../../application/use-cases/product/update-product.usecase";
 import { DeleteProductUseCase } from "../../application/use-cases/product/delete-product.usecase";
+import type {CreateProductDTO} from "../../application/dto/CreateProductDTO.ts";
 
 
 export class ProductController {
@@ -30,13 +31,14 @@ export class ProductController {
         }
     }
 
-    async create(data: any) {
+    async create(dto: CreateProductDTO) {
         try {
-            this.validateCreate(data);
-            return await this.createProduct.execute(data);
+            this.validateCreate(dto);
+            return await this.createProduct.execute(dto);
         } catch (error) {
             return this.handleError(error);
         }
+
     }
 
     async update(code: string, data: any) {
